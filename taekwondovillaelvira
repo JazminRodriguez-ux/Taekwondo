@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taekwondo.13 - Dojang Villa Elvira | La Plata</title>
+    <meta name="description" content="Club de Taekwondo ITF en Villa Elvira, La Plata. Clases para todas las edades con Sabonim Jhoanna Coria. Disciplina, respeto y superación personal.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: #ff6b35;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="%23ff6b35"/><polygon points="0,800 400,600 800,700 1200,500 1200,800" fill="%23333" opacity="0.3"/><circle cx="200" cy="200" r="100" fill="white" opacity="0.1"/><circle cx="1000" cy="150" r="80" fill="white" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .philosophy-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin: 2rem 0;
+            padding: 1rem;
+            border-left: 4px solid #ff6b35;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #333;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            display: block;
+            margin: 1rem auto;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Classes Section */
+        .classes {
+            padding: 5rem 0;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .class-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid #ff6b35;
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .class-time {
+            background: #ff6b35;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .class-age {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .benefits-list li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            color: #ff6b35;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, #ff6b35 0%, #e55a2b 100%);
+            color: white;
+        }
+
+        .benefits h2::after {
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Instructors Section */
+        .instructors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .instructor-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .instructor-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #e55a2b);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .instructor-rank {
+            background: #ff6b35;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: white;
+        }
+
+        .contact h2::after {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            space-y: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #ff6b35;
+            margin-right: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff6b35;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #333;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+        }
+
+        /* Whatsapp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5492216957529" class="whatsapp-float" target="_blank" title="Contactanos por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Taekwondo.13</div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#clases">Clases</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#instructores">Instructores</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Taekwondo.13</h1>
+            <p class="hero-subtitle">Dojang Villa Elvira - Escuela Centro Profesional de Taekwondo</p>
+            
+            <div class="philosophy-quote">
+                "El Taekwondo ITF no es solo un arte marcial: es un camino de vida. A través de la disciplina, aprendemos a dominar nuestro cuerpo y nuestra mente."
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#contacto" class="btn btn-primary">Inscribite Ahora</a>
+                <a href="https://wa.me/5492216957529" class="btn btn-secondary">Clase Gratuita</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="section about">
+        <h2>Sobre Nosotros</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Nuestra Historia</h3>
+                <p>El Club Taekwon-Do 120 y 75 en Villa Elvira lleva más de 5 años formando alumnos de todas las edades en el camino del Taekwondo ITF. Nuestro Dojang es un espacio de respeto, aprendizaje y superación personal, donde cada entrenamiento no solo fortalece el cuerpo, sino también la mente y el carácter.</p>
+                
+                <p>Guiados por nuestro Sabonim Jhoanna Coria (4° Dan), buscamos transmitir la filosofía del Taekwondo, fomentando disciplina, valores y pasión por el arte marcial en cada uno de nuestros alumnos.</p>
+
+                <h3>Nuestros Objetivos</h3>
+                <ul class="benefits-list">
+                    <li>Desarrollar habilidades técnicas y físicas de manera progresiva y segura</li>
+                    <li>Fomentar valores como respeto, perseverancia y responsabilidad</li>
+                    <li>Mejorar la confianza, concentración y gestión de emociones</li>
+                    <li>Preparar para competencias combinando rendimiento con ética</li>
+                    <li>Promover un estilo de vida activo y saludable</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <i class="fas fa-fist-raised" style="font-size: 8rem; color: #ff6b35;"></i>
+                <h3>Filosofía ITF</h3>
+                <p>Formamos personas íntegras, responsables y conscientes de sus capacidades a través del arte marcial.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="clases" class="section classes">
+        <h2>Clases y Horarios</h2>
+        <div class="classes-grid">
+            <div class="class-card">
+                <div class="class-time">18:00 hrs</div>
+                <h3>Preescolar</h3>
+                <div class="class-age">4 a 6 años</div>
+                <p>Introducción al Taekwondo con juegos, coordinación y actividades lúdicas que fomentan concentración y respeto.</p>
+                <h4>Beneficios:</h4>
+                <ul class="benefits-list">
+                    <li>Mejora la motricidad</li>
+                    <li>Socialización</li>
+                    <li>Disciplina temprana</li>
+                    <li>Confianza en sí mismos</li>
+                </ul>
+            </div>
+
+            <div class="class-card">
+                <div class="class-time">19:00 hrs</div>
+                <h3>Niños</h3>
+                <div class="class-age">7 a 12 años</div>
+                <p>Clases dinámicas que combinan técnicas básicas de Taekwondo ITF, juegos de reacción y pequeños retos.</p>
+                <h4>Beneficios:</h4>
+                <ul class="benefits-list">
+                    <li>Desarrollo físico integral</li>
+                    <li>Control emocional</li>
+                    <li>Trabajo en equipo</li>
+                    <li>Hábitos de respeto</li>
+                </ul>
+            </div>
+
+            <div class="class-card">
+                <div class="class-time">20:00 hrs</div>
+                <h3>Juveniles y Adultos</h3>
+                <div class="class-age">13 años en adelante</div>
+                <p>Entrenamientos completos de Taekwondo ITF, perfeccionando técnicas, formas (tuls) y combates, con enfoque en disciplina y superación personal.</p>
+                <h4>Beneficios:</h4>
+                <ul class="benefits-list">
+                    <li>Mejora de fuerza y flexibilidad</li>
+                    <li>Autoconfianza</li>
+                    <li>Resistencia física</li>
+                    <li>Gestión del estrés</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="beneficios" class="section benefits">
+        <h2>Beneficios del Taekwondo ITF</h2>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-running"></i></div>
+                <h3>Coordinación y Motricidad</h3>
+                <p>Mejora la agilidad, equilibrio y control corporal</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-heart"></i></div>
+                <h3>Autoconfianza</h3>
+                <p>Los logros y progresos refuerzan la seguridad en uno mismo</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Disciplina y Respeto</h3>
+                <p>Valores que trascienden el entrenamiento y se aplican en la vida diaria</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Defensa Personal</h3>
+                <p>Técnicas efectivas para aumentar la seguridad personal</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-medal"></i></div>
+                <h3>Sistema de Cinturones</h3>
+                <p>Progresión desde cinturón blanco hasta negro con metas claras</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Competencias</h3>
+                <p>Preparación para torneos combinando técnica, estrategia y control emocional</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section id="instructores" class="section">
+        <h2>Nuestros Instructores</h2>
+        <div class="instructors-grid">
+            <div class="instructor-card">
+                <div class="instructor-photo">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Sabonim Jhoanna Coria</h3>
+                <div class="instructor-rank">4° Dan</div>
+                <p><strong>Instructora Principal</strong></p>
+                <p>Con años de experiencia en Taekwondo ITF y competencias a nivel mundial. Su trayectoria asegura que cada alumno reciba una enseñanza de alto nivel, combinando técnica, disciplina y filosofía del arte marcial.</p>
+            </div>
+            
+            <div class="instructor-card">
+                <div class="instructor-photo">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Sabon Micaela Rodríguez</h3>
+                <div class="instructor-rank">1° Dan</div>
+                <p><strong>Instructora Asistente</strong></p>
+                <p>Acompaña el progreso de los alumnos y garantiza entrenamientos seguros y motivadores, siempre bajo la guía y supervisión de Sabonim Jhoanna.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="section contact">
+        <h2>Contacto e Inscripción</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Teléfonos / WhatsApp</h4>
+                        <p>📱 221-695-7529</p>
+                        <p>📱 221-505-8426</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Ubicación</h4>
+                        <p>Dojang del Club Villa Elvira</p>
+                        <p>Esquina de 120 y 75, Villa Elvira, La Plata</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <h4>Redes Sociales</h4>
+                        <a href="https://www.instagram.com/taekwondo.13v/" target="_blank" style="color: #ff6b35;">@taekwondo.13v</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Formulario de Inscripción</h3>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre del alumno</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edad">Edad</label>
+                        <input type="number" id="edad" name="edad" min="4" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clase">Clase a la que desea inscribirse</label>
+                        <select id="clase" name="clase" required>
+                            <option value="">Selecciona una clase</option>
+                            <option value="preescolar">Preescolar (18:00 hrs - 4 a 6 años)</option>
+                            <option value="niños">Niños (19:00 hrs - 7 a 12 años)</option>
+                            <option value="juveniles-adultos">Juveniles y Adultos (20:00 hrs - 13+ años)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono de contacto</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar Inscripción</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/taekwondo.13v/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5492216957529" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2025 Taekwondo.13 - Dojang Villa Elvira. Todos los derechos reservados.</p>
+        <p>Escuela Centro Profesional de Taekwondo</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.querySelector('.nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.querySelector('.nav-menu').classList.remove('active');
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const nombre = formData.get('nombre');
+            const edad = formData.get('edad');
+            const clase = formData.get('clase');
+            const telefono = formData.get('telefono');
+            
+            // Create WhatsApp message
+            const message = `¡Hola! Me gustaría inscribirme en Taekwondo.13
+            
+Datos del alumno:
+- Nombre: ${nombre}
+- Edad: ${edad} años
+- Clase: ${clase}
+- Teléfono: ${telefono}
+
+¡Espero su respuesta!`;
+            
+            // Open WhatsApp with the message
+            const whatsappUrl = `https://wa.me/5492216957529?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            event.target.reset();
